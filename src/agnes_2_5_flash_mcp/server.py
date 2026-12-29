@@ -91,6 +91,7 @@ def create_video(
     Trigger: agnes generate video (async) / text-to-video / image-to-video / keyframe.
 
     mode text: pure text (no media). keyframe: first_frame and/or last_frame required.
+    aspect_ratio is ignored in keyframe mode; output follows the source image.
     reference: images (<=5) and/or audios (<=3) required; use <Picture N>/<Audio N> in prompt.
     size is fixed 720P. seconds is a string "4".."12" (default "5").
 
@@ -145,6 +146,7 @@ def generate_video(
 
     Same params as create_video plus poll_interval (default 2s) and
     timeout_seconds (default 600s). On timeout, reuse video_id with query_video.
+    In keyframe mode the output ratio follows the source image, so the returned aspect_ratio is null.
     """
     key = resolve_api_key(api_key)
     base = resolve_base_url(base_url)

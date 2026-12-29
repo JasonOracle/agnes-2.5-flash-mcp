@@ -160,7 +160,7 @@ def query_video(
         "task_id": data.get("task_id") or data.get("id"),
         "status": data.get("status"),
         "progress": data.get("progress"),
-        "video_url": meta.get("url"),
+        "video_url": data.get("url") or meta.get("url"),
         "completed_at": data.get("completed_at"),
         "error": data.get("error"),
         "raw_model": data.get("model"),
@@ -197,7 +197,7 @@ def generate_video_blocking(
         status = last.get("status")
         if status == "completed":
             if not last.get("video_url"):
-                raise RuntimeError(f"Video completed but no metadata.url (video_id={video_id})")
+                raise RuntimeError(f"Video completed but no video URL (video_id={video_id})")
             return {
                 "video_id": video_id,
                 "task_id": last.get("task_id") or created["task_id"],

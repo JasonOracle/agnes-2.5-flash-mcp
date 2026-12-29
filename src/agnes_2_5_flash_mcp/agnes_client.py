@@ -98,8 +98,10 @@ def create_video(
         "mode": mode,
         "seconds": seconds,
         "size": size,
-        "aspect_ratio": aspect_ratio,
     }
+    # Keyframe output follows the source image; the API rejects an explicit ratio.
+    if mode != "keyframe":
+        body["aspect_ratio"] = aspect_ratio
     if first_frame:
         body["first_frame"] = first_frame
     if last_frame:
@@ -205,7 +207,7 @@ def generate_video_blocking(
                 "video_url": last["video_url"],
                 "seconds": seconds,
                 "size": size,
-                "aspect_ratio": aspect_ratio,
+                "aspect_ratio": None if mode == "keyframe" else aspect_ratio,
             }
         if status == "failed":
             err = (last.get("error") or {}).get("message", "Video generation failed")
